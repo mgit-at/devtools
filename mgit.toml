@@ -21,6 +21,9 @@ hcloud = "latest"
 "aqua:yannh/kubeconform" = "latest"
 "aqua:open-policy-agent/opa" = "latest"
 "aqua:StyraInc/regal" = "latest"
+"aqua:bitnami-labs/sealed-secrets" = "latest"
+"aqua:kubernetes-sigs/kind" = "latest"
+"aqua:kubernetes-sigs/krew" = "latest"
 
 # development
 "aqua:goreleaser/goreleaser" = "latest"
@@ -28,8 +31,8 @@ golangci-lint = "latest"
 "aqua:mvdan/gofumpt" = "latest"
 "aqua:TomWright/dasel" = "latest"
 "aqua:boyter/scc" = "latest"
+"aqua:mikefarah/yq" = "latest"
 osv-scanner = "latest"
-"github:anomalyco/opencode" = "latest"
 "github:nolabs-ai/nono" = "latest"
 
 # go install (no prebuilt releases)
