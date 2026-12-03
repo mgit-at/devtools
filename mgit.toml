@@ -1,3 +1,6 @@
+# Copied to ~/.config/mise/conf.d/mgit.toml by install.sh, which overwrites that copy on
+# every run: change tools here (signed commit), personal ones in ~/.config/mise/config.toml.
+#
 # mgIT team tools, managed with mise (https://mise.jdx.dev).
 # Prefer registry/aqua entries (prebuilt binaries, checksum-verified) over go:/cargo:,
 # and never asdf plugins (shell scripts from third-party repos).

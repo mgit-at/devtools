@@ -4,7 +4,8 @@ The shared command line tools of the mgIT team, installed per user with
 [mise](https://mise.jdx.dev): Go and Rust toolchains, Kubernetes and cloud CLIs,
 Go and Rust developer tools. No root needed, tools follow upstream releases.
 
-- `mgit.toml`: the tool list (a mise config file)
+- `mgit.toml`: the tool list (a mise config file), copied to
+  `~/.config/mise/conf.d/mgit.toml` by `install.sh` on every run
 - `install.sh`: installs mise (signature-checked) and the tools
 - `mise-release-key.gpg`: the mise release signing key, `24853EC9F655CE80B48E6C3A8B81C9D17413A06D`
 
@@ -50,9 +51,11 @@ upgrades all tools, including your personal ones.
 
 ## Personal tools and pins
 
-Your own tools go into `~/.config/mise/config.toml`; it is read together with
-`mgit.toml`. To hold a broken tool back, pin it there, e.g.
-`helm = "3.19.2"`, and remove the pin once upstream is fixed.
+Your own tools go into `~/.config/mise/config.toml`; mise reads it together with
+the team list. To hold a broken tool back, pin it there too, e.g.
+`helm = "3.19.2"`, and remove the pin once upstream is fixed. Don't edit
+`~/.config/mise/conf.d/mgit.toml`: it is a copy of `mgit.toml` that `install.sh`
+overwrites on every run.
 
 ## Adding a tool
 

@@ -48,8 +48,9 @@ install_mise() {
 
 install_tools() {
 	install_mise
+	# A copy, not a symlink: sandboxes that may read ~/.config/mise then need no access to this repo
 	mkdir -p "$HOME/.config/mise/conf.d"
-	ln -sfn "$repo/mgit.toml" "$HOME/.config/mise/conf.d/mgit.toml"
+	cp --remove-destination "$repo/mgit.toml" "$HOME/.config/mise/conf.d/mgit.toml"
 	"$mise" install -y
 }
 
