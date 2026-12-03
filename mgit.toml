@@ -37,7 +37,9 @@ golangci-lint = "latest"
 "aqua:mikefarah/yq" = "latest"
 osv-scanner = "latest"
 "github:nolabs-ai/nono" = "latest"
+# our own releases: install.sh requires build attestations for them
 "github:mgit-at/ppgen" = "latest"
+"github:mgit-at/cert-viewer" = "latest"
 
 # go install (no prebuilt releases)
 "go:golang.org/x/tools/gopls" = "latest"
@@ -53,7 +55,6 @@ osv-scanner = "latest"
 "go:github.com/haya14busa/goplay/cmd/goplay" = "latest"
 "go:github.com/goptics/vizb" = "latest"
 "go:github.com/mgit-at/godeb/cmd/godeb" = "latest"
-"go:github.com/mgit-at/cert-viewer" = "latest"
 "go:gitlab.com/gitlab-org/cli/cmd/glab" = "latest"
 
 # command line

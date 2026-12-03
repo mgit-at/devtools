@@ -46,8 +46,54 @@ install_mise() {
 	echo "installed mise $tag"
 }
 
+# Releases of our own tools must carry GitHub build attestations. mise verifies an
+# attestation when one exists, but installs an asset without one silently, so a
+# swapped asset would go through: require one for every asset of the release mise
+# is about to install, before it installs anything.
+attested_repos=(mgit-at/ppgen mgit-at/cert-viewer)
+
+check_attestations() {
+	local slug version
+	for slug in "${attested_repos[@]}"; do
+		version=$("$mise" latest "github:$slug") || die "mise latest github:$slug failed"
+		# nothing eligible yet (e.g. minimum_release_age): mise won't install anything either
+		[[ -n $version ]] || continue
+		python3 - "$slug" "v$version" <<'EOF' || die "github:$slug $version: release assets without build attestation, not installing"
+import json, sys, urllib.error, urllib.request
+
+slug, tag = sys.argv[1:3]
+api = "https://api.github.com/repos/" + slug
+
+
+def get(url, missing_ok=False):
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        # the attestation API answers 404 for a digest without attestations
+        if missing_ok and e.code == 404:
+            return {}
+        sys.exit(f"{url}: HTTP {e.code}")
+
+
+assets = get(f"{api}/releases/tags/{tag}")["assets"]
+if not assets:
+    sys.exit(f"{slug} {tag}: release has no assets")
+missing = []
+for a in assets:
+    digest = a.get("digest") or ""
+    if not digest.startswith("sha256:") or not get(f"{api}/attestations/{digest}", missing_ok=True).get("attestations"):
+        missing.append(a["name"])
+for name in missing:
+    print(f"{slug} {tag}: no attestation for {name}", file=sys.stderr)
+sys.exit(1 if missing else 0)
+EOF
+	done
+}
+
 install_tools() {
 	install_mise
+	check_attestations
 	# A copy, not a symlink: sandboxes that may read ~/.config/mise then need no access to this repo
 	mkdir -p "$HOME/.config/mise/conf.d"
 	cp --remove-destination "$repo/mgit.toml" "$HOME/.config/mise/conf.d/mgit.toml"
