@@ -37,6 +37,7 @@ golangci-lint = "latest"
 "aqua:mikefarah/yq" = "latest"
 osv-scanner = "latest"
 "github:nolabs-ai/nono" = "latest"
+"github:mgit-at/ppgen" = "latest"
 
 # go install (no prebuilt releases)
 "go:golang.org/x/tools/gopls" = "latest"
