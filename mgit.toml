@@ -35,6 +35,7 @@ golangci-lint = "latest"
 "aqua:TomWright/dasel" = "latest"
 "aqua:boyter/scc" = "latest"
 "aqua:mikefarah/yq" = "latest"
+uv = "latest"
 osv-scanner = "latest"
 "github:nolabs-ai/nono" = "latest"
 # our own releases: install.sh requires build attestations for them
