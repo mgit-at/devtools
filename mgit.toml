@@ -1,0 +1,58 @@
+# mgIT team tools, managed with mise (https://mise.jdx.dev).
+# Prefer registry/aqua entries (prebuilt binaries, checksum-verified) over go:/cargo:,
+# and never asdf plugins (shell scripts from third-party repos).
+# Versions follow upstream; pin a tool here only while "latest" is broken.
+
+[tools]
+# toolchains
+go = "latest"
+rust = "stable"
+cargo-binstall = "latest"
+
+# kubernetes / infrastructure
+"aqua:kubernetes/kubectl" = "latest"
+helm = "latest"
+flux2 = "latest"
+cilium-cli = "latest"
+k9s = "latest"
+talosctl = "latest"
+hcloud = "latest"
+"aqua:kubernetes-sigs/kustomize" = "latest"
+"aqua:yannh/kubeconform" = "latest"
+"aqua:open-policy-agent/opa" = "latest"
+"aqua:StyraInc/regal" = "latest"
+
+# development
+"aqua:goreleaser/goreleaser" = "latest"
+golangci-lint = "latest"
+"aqua:mvdan/gofumpt" = "latest"
+"aqua:TomWright/dasel" = "latest"
+"aqua:boyter/scc" = "latest"
+osv-scanner = "latest"
+"github:anomalyco/opencode" = "latest"
+"github:nolabs-ai/nono" = "latest"
+
+# go install (no prebuilt releases)
+"go:golang.org/x/tools/gopls" = "latest"
+"go:golang.org/x/tools/cmd/goimports" = "latest"
+"go:golang.org/x/vuln/cmd/govulncheck" = "latest"
+"go:golang.org/x/perf/cmd/benchstat" = "latest"
+"go:honnef.co/go/tools/cmd/staticcheck" = "latest"
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"
+"go:github.com/dkorunic/betteralign/cmd/betteralign" = "latest"
+"go:github.com/cweill/gotests/gotests" = "latest"
+"go:github.com/josharian/impl" = "latest"
+"go:github.com/google/gops" = "latest"
+"go:github.com/haya14busa/goplay/cmd/goplay" = "latest"
+"go:github.com/goptics/vizb" = "latest"
+"go:github.com/mgit-at/godeb/cmd/godeb" = "latest"
+"go:github.com/mgit-at/cert-viewer" = "latest"
+"go:gitlab.com/gitlab-org/cli/cmd/glab" = "latest"
+
+# command line
+dua = "latest"
+hyperfine = "latest"
+"github:solidiquis/erdtree" = "latest"
+"github:GitoxideLabs/gitoxide" = "latest"
+"github:vi/websocat" = { version = "latest", bin = "websocat" }
+"cargo:msgpack-cli" = "latest"
