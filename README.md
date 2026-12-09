@@ -57,6 +57,22 @@ the team list. To hold a broken tool back, pin it there too, e.g.
 `~/.config/mise/conf.d/mgit.toml`: it is a copy of `mgit.toml` that `install.sh`
 overwrites on every run.
 
+## Versions per repository
+
+A repository that needs other versions than this list ships its own `mise.toml`;
+inside that checkout the shims run its versions, everywhere else the team list
+applies. Run `mise trust && mise install` once per checkout. Ansible with Mitogen,
+for example:
+
+```toml
+[tools]
+"pipx:ansible-core" = { version = "2.21.7", uvx_args = "--with mitogen==0.3.55 --with hcloud --with netaddr --with cryptography<51" }
+```
+
+mise keeps one install per ansible-core version: two repositories with the same
+ansible-core version share it, whatever their `uvx_args` say, and a change to
+`uvx_args` alone takes effect only after `mise install -f pipx:ansible-core`.
+
 ## Adding a tool
 
 Prefer, in this order: a mise registry name that resolves to `aqua:`

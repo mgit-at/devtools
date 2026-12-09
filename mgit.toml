@@ -27,6 +27,11 @@ hcloud = "latest"
 "aqua:bitnami-labs/sealed-secrets" = "latest"
 "aqua:kubernetes-sigs/kind" = "latest"
 "aqua:kubernetes-sigs/krew" = "latest"
+# ansible with Mitogen in one uv environment; a repo pins its own in its mise.toml.
+# mise reinstalls only on a new ansible-core version: `mise install -f pipx:ansible-core`
+# after changing uvx_args alone. cryptography<51: 51 makes every ansible command print
+# a DSA deprecation warning.
+"pipx:ansible-core" = { version = "latest", uvx_args = "--with mitogen --with hcloud --with netaddr --with cryptography<51" }
 
 # development
 "aqua:goreleaser/goreleaser" = "latest"
