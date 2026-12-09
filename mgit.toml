@@ -38,9 +38,9 @@ golangci-lint = "latest"
 uv = "latest"
 osv-scanner = "latest"
 "github:nolabs-ai/nono" = "latest"
-# our own releases: install.sh requires build attestations for them
-"github:mgit-at/ppgen" = "latest"
-"github:mgit-at/cert-viewer" = "latest"
+# our own releases: mise refuses them without a build attestation from these versions on
+"github:mgit-at/ppgen" = { version = "latest", attestations_since = "0.9.0" }
+"github:mgit-at/cert-viewer" = { version = "latest", attestations_since = "1.0.1" }
 
 # go install (no prebuilt releases)
 "go:golang.org/x/tools/gopls" = "latest"
