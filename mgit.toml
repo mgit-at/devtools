@@ -60,6 +60,8 @@ osv-scanner = "latest"
 "go:github.com/google/gops" = "latest"
 "go:github.com/haya14busa/goplay/cmd/goplay" = "latest"
 "go:github.com/goptics/vizb" = "latest"
+# go install despite prebuilt releases: we want it built by our Go toolchain, sources in the module cache
+"go:github.com/go-gremlins/gremlins/cmd/gremlins" = "latest"
 "go:github.com/mgit-at/godeb/cmd/godeb" = "latest"
 "go:gitlab.com/gitlab-org/cli/cmd/glab" = "latest"
 
