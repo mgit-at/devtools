@@ -42,6 +42,8 @@ golangci-lint = "latest"
 "aqua:boyter/scc" = "latest"
 "aqua:mikefarah/yq" = "latest"
 uv = "latest"
+# postinstall: the first run unpacks its code to ~/.cache/pre-commit-zipapp, which agent sandboxes may only read
+pre-commit = { version = "latest", postinstall = "pre-commit --version" }
 osv-scanner = "latest"
 "github:nolabs-ai/nono" = "latest"
 # our own releases: mise refuses them without a build attestation from these versions on
