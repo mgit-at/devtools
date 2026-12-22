@@ -47,6 +47,8 @@ osv-scanner = "latest"
 # our own releases: mise refuses them without a build attestation from these versions on
 "github:mgit-at/ppgen" = { version = "latest", attestations_since = "0.9.0" }
 "github:mgit-at/cert-viewer" = { version = "latest", attestations_since = "1.0.1" }
+# 0s: mise fails while the only attested release is younger than its 24h hold; drop it after that
+"github:mgit-at/ansible-vault-tools" = { version = "latest", attestations_since = "2.1.0", minimum_release_age = "0s" }
 
 # go install (no prebuilt releases)
 "go:golang.org/x/tools/gopls" = "latest"
